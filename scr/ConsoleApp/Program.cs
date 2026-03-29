@@ -1,34 +1,21 @@
-﻿// See https://aka.ms/new-console-template for more information 
-static void Main (string [] args)
+﻿using System;
+
+class Program
 {
-    Console.WriteLine("             ТАБЛИЦА УМНОЖЕНИЯ");
-    Console.WriteLine("  ");
-    for (int i = 1; i <= 9; i++)
+    static void Main(string[] args)
     {
-        if (i <= 4)
+        // 1. Ввод данных через InputModule
+        int choice = InputModule.GetNumber("Введите 1 для вывода таблицы умножения: ");
+
+        // 2. Проверка через ValidationModule
+        if (ValidationModule.IsValidChoice(choice))
         {
-            Console.WriteLine($" 1 x {i} = {1 * i}      2 x {i} = {2 * i}       3 x {i} = {3 * i}");
+            // 3. Обработка и вывод через ProcessingModule
+            ProcessingModule.ShowMultiplicationTable();
         }
         else
-            Console.WriteLine($" 1 x {i} = {1 * i}      2 x {i} = {2 * i}      3 x {i} = {2 * i}");
-
-    }
-    Console.WriteLine(" ");
-    for (int i = 1; i <= 9; i++)
-    {
-        if (i == 2)
-            Console.WriteLine($" 4 x {i} = {4 * i}      5 x {i} = {5 * i}      6 x {i} = {6 * i}");
-        else if (i < 2)
-            Console.WriteLine($" 4 x {i} = {4 * i}      5 x {i} = {5 * i}       6 x {i} = {6 * i}");
-        else
-            Console.WriteLine($" 4 x {i} = {4 * i}     5 x {i} = {5 * i}      6 x {i} = {6 * i}");
-    }
-    Console.WriteLine(" ");
-    for (int i = 1; i <= 9; i++)
-    {
-        if (i == 1)
-            Console.WriteLine($" 7 x {i} = {7 * i}      8 x {i} = {8 * i}       9 x {i} = {9 * i}");
-        else
-            Console.WriteLine($" 7 x {i} = {7 * i}     8 x {i} = {8 * i}      9 x {i} = {9 * i}");
+        {
+            Console.WriteLine("Ошибка: нужно ввести число 1");
+        }
     }
 }
